@@ -7,7 +7,7 @@ set -x
 u=$(getent passwd ${CONT_OWNER_UID?} 2>/dev/null) && userdel -r ${u%%:*}
 g=$(getent group  ${CONT_OWNER_GID?} 2>/dev/null) && groupdel   ${g%%:*}
 groupadd -g ${CONT_OWNER_GID?} ${CONT_OWNER_GROUP?}
-useradd -s /bin/bash -u ${CONT_OWNER_UID?} -g  ${CONT_OWNER_GROUP?} ${CONT_OWNER?}
+useradd -m -s /bin/bash -u ${CONT_OWNER_UID?} -g  ${CONT_OWNER_GROUP?} ${CONT_OWNER?}
 
 cat <<EOF | tee /etc/sudoers.d/${CONT_OWNER?}
 # Defaults env_keep += "VAR1 VAR2"
