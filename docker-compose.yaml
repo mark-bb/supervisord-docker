@@ -1,0 +1,53 @@
+x-common-config:
+  &common-config
+  image: ${SUPERVISOR_IMAGE}
+  privileged: true
+  stop_grace_period: "5m"
+  environment:
+    SUPERVISOR_IMAGE: ${SUPERVISOR_IMAGE}
+    ZK_SERVERS: ${ZK_SERVERS}
+  networks:
+    - default
+  tmpfs:
+      - /tmp
+  env_file:
+      - ./.env
+  deploy:
+    resources:
+      limits:
+        cpus: "2"
+        memory: 2G 
+      reservations:
+        memory: 2G 
+  memswap_limit: 4G
+
+services:
+  supervisor-01:
+    <<: *common-config
+    container_name: supervisor-01
+    hostname: supervisor-01 
+    volumes:
+      - ./data-01/etc_postfix:/etc/postfix
+      - ./data-01/home/user:/home/user
+      - ./data-01/home/zookeeper:/home/zookeeper
+
+  supervisor-02:
+    <<: *common-config
+    container_name: supervisor-02
+    hostname: supervisor-02
+    volumes:
+      - ./data-02/etc_postfix:/etc/postfix
+      - ./data-02/home/user:/home/user
+      - ./data-02/home/zookeeper:/home/zookeeper
+
+  supervisor-03:
+    <<: *common-config
+    container_name: supervisor-03
+    hostname: supervisor-03
+    volumes:
+      - ./data-03/etc_postfix:/etc/postfix
+      - ./data-03/home/user:/home/user
+      - ./data-03/home/zookeeper:/home/zookeeper
+
+networks:
+  default:

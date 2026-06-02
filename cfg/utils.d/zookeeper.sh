@@ -1,0 +1,11 @@
+ZK_INSTHOME_BASE=/opt
+ZK_INSTHOME="${ZK_INSTHOME_BASE?}/zookeeper"
+ZK_USER=zookeeper
+ZK_UID=1001
+ZK_HOME="/home/${ZK_USER?}"
+ZK_DATADIR="${ZK_HOME?}/data"
+ZK_DATALOGDIR="${ZK_HOME?}/datalog"
+ZK_CERTDIR="${ZK_HOME?}/cert"
+ZK_CONFDIR="${ZK_HOME?}/conf"
+ZK_LOGDIR="${ZK_HOME?}/logs"
+ZK_CFG="${ZK_CONFDIR?}/zoo.cfg"
