@@ -66,6 +66,10 @@ set -a; . "${ENV_FILES_DIR?}/supervisor.sh"; set +a
 [ -d "${SUPER_DIR?}" ] || { printf "no supervisor config directory found: ${SUPER_DIR?}\n"; exit 1; }
 cp "${DIR?}"/supervisor.d/*.conf "${SUPER_DIR?}/"
 cp "${SUPER_CONF?}" "${SUPER_CONF?}.ORIG"
-sed -i "s|^\(files *=\).*|\1 ${SUPER_DIR?}/*.conf|" "${SUPER_CONF?}"
+sed -i \
+  -e "s|^\(files *=\).*|\1 ${SUPER_DIR?}/*.conf|" \
+  -e "s|^\(\[supervisord\]\)\$|\1\nnodaemon=true\nlogfile_maxbytes=0|" \
+  -e "s|^\(logfile=\).*|\1/dev/null|" \
+  "${SUPER_CONF?}"
 # Not sure how it could happen...
 [ -f /usr/bin/supervisord ] || ln -s /usr/local/bin/supervisord /usr/bin/supervisord

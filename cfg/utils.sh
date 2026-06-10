@@ -14,6 +14,7 @@ STARTUP_SCRIPTS_DIR=/setup/startup.d
 SHUTDOWN_SCRIPTS_DIR=/setup/shutdown.d
 ENV_FILES_DIR=/setup/utils.d
 DISTRIB_DIR=/tmp/distrib
+SUPERVISORD_LOG=/var/log/supervisor/supervisord.log
 
 if command -v apt-get &>/dev/null; then
   export DEBIAN_FRONTEND=noninteractive

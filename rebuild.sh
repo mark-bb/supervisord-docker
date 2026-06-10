@@ -52,7 +52,7 @@ docker rm -f ${CONT?}
 docker rmi ${IMAGE} --force
 set -x
 docker build \
-	-f Dockerfile-nr \
+	-f Dockerfile \
 	--no-cache \
 	${SECRET?} \
 	-t ${IMAGE?} \
